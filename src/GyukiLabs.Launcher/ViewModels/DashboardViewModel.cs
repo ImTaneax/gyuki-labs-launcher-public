@@ -102,7 +102,7 @@ public sealed partial class DashboardViewModel : ObservableObject
 
         Runtime = await _runtimeAdapter.GetInstalledAsync(cancellationToken);
         IsRuntimeInstalled = Runtime?.IsInstalled ?? false;
-        RuntimeStatusText = IsRuntimeInstalled ? $"VIctory {Runtime?.Version}" : "Runtime not installed";
+        RuntimeStatusText = IsRuntimeInstalled ? $"VIctory {Runtime?.DisplayVersion}" : "Runtime not installed";
     }
 
     private static void ApplyConfiguredRuntimePath(string? configuredPath)

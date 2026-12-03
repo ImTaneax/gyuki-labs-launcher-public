@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -118,7 +118,7 @@ public partial class MainWindow : Window
     private void UpdateRuntimeStatus()
     {
         var installed = App.DashboardViewModel.IsRuntimeInstalled;
-        TopBarStatus.Text = "Runtime: " + (installed ? App.DashboardViewModel.Runtime?.Version ?? "connected" : "not connected");
+        TopBarStatus.Text = "Runtime: " + (installed ? App.DashboardViewModel.Runtime?.DisplayVersion ?? "connected" : "not connected");
         SideStatus.Text = installed ? App.DashboardViewModel.RuntimeStatusText : "Runtime not connected";
         StatusDot.Fill = installed ? new SolidColorBrush(Color.FromRgb(0x4C, 0xC2, 0x7A)) : (Brush)FindResource("B.Warning");
     }

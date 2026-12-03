@@ -38,7 +38,7 @@ public sealed partial class UpdatesViewModel : ObservableObject
     public async Task LoadAsync(CancellationToken cancellationToken = default)
     {
         var runtime = await _runtimeAdapter.GetInstalledAsync(cancellationToken);
-        RuntimeVersion = runtime?.IsInstalled == true ? runtime.Version : "Not connected";
+        RuntimeVersion = runtime?.IsInstalled == true ? runtime.DisplayVersion : "Not connected";
     }
 
     private async Task CheckForUpdatesAsync()
@@ -52,7 +52,7 @@ public sealed partial class UpdatesViewModel : ObservableObject
         StatusMessage = status.Message ?? StatusMessage;
 
         var runtime = await _runtimeAdapter.GetInstalledAsync();
-        RuntimeVersion = runtime?.IsInstalled == true ? runtime.Version : "Not connected";
+        RuntimeVersion = runtime?.IsInstalled == true ? runtime.DisplayVersion : "Not connected";
     }
 
     private void OpenReleasePage()

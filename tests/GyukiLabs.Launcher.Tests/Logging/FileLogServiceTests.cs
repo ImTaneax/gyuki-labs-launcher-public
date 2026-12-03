@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -81,8 +81,23 @@ public sealed class FileLogServiceTests : IDisposable
         await log.FlushAsync();
 
         var size = new FileInfo(Path.Combine(_dir, log.SessionId + ".log")).Length;
-        Assert.InRange(size, 32 * 1024, 40 * 1024);
+        Assert.InRange(size, 64 * 1024, 72 * 1024);
         Assert.Equal(2000, (await log.GetRecentAsync(5000)).Count);
+    }
+
+    [Fact]
+    public async Task PastTheLimit_RuntimeInfoIsDropped_LauncherEntriesAndRuntimeErrorsKept()
+    {
+        await using var log = new FileLogService(_dir, maxSessionBytes: 32 * 1024);
+        for (var i = 0; i < 1000; i++) await log.WriteAsync(new LogEntry { Source = "Runtime", Message = "info " + i + new string('x', 100) });
+        await log.WriteAsync(new LogEntry { Source = "Runtime", Level = "Error", Message = "runtime error" });
+        await log.WriteAsync(new LogEntry { Source = "Launcher", Message = "runtime exited with code 0" });
+        await log.FlushAsync();
+
+        var kept = await log.ReadSessionAsync(log.SessionId, 100_000);
+        Assert.Contains(kept, e => e.Message == "runtime error");
+        Assert.Contains(kept, e => e.Message == "runtime exited with code 0");
+        Assert.True(new FileInfo(Path.Combine(_dir, log.SessionId + ".log")).Length < 40 * 1024);
     }
 
     [Fact]

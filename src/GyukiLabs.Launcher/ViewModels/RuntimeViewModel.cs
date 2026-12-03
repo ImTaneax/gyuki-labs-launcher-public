@@ -25,7 +25,7 @@ public sealed partial class RuntimeViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(Version))]
     private RuntimeDescriptor? _runtime;
 
-    public string Version => Runtime?.Version ?? "Unknown";
+    public string Version => Runtime?.DisplayVersion ?? "Unknown";
 
     [ObservableProperty]
     private string _statusText = "Unknown";
@@ -49,7 +49,7 @@ public sealed partial class RuntimeViewModel : ObservableObject
         Runtime = await _runtimeAdapter.GetInstalledAsync(cancellationToken);
         StatusText = Runtime is null
             ? "Runtime not installed"
-            : $"VIctory {Runtime.Version} ({Runtime.Channel})";
+            : $"VIctory {Runtime.DisplayVersion} ({Runtime.Channel})";
     }
 
     public async Task SetRuntimePathAsync(string executablePath)
@@ -86,7 +86,7 @@ public sealed partial class RuntimeViewModel : ObservableObject
             }
 
             Runtime = installed;
-            StatusText = $"VIctory {Runtime.Version} ({Runtime.Channel})";
+            StatusText = $"VIctory {Runtime.DisplayVersion} ({Runtime.Channel})";
             ActionStatus = "Runtime selected: " + executablePath;
         }
         catch (Exception ex)

@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -10,7 +10,7 @@ namespace GyukiLabs.Launcher.Core.Logging;
 /// <summary>
 /// Persistent, bounded log: one file per launcher session (<c>session-yyyyMMdd-HHmmss-pid.log</c>, one JSON
 /// object a line), written by a background task so callers never wait on the disk. Entries are cut to
-/// <see cref="MaxMessageChars"/>; a session file stops growing at its size limit (one line says so); at start the
+/// <see cref="MaxMessageChars"/>; past its size limit a session file keeps only launcher entries and runtime warnings/errors, and stops at twice the limit (lines say so); at start the
 /// oldest session files beyond the count and total size limits are removed (only files of that name pattern).
 /// The newest entries of this session are also kept in memory for the UI.
 /// </summary>
@@ -33,6 +33,7 @@ public sealed class FileLogService : ILogService, IAsyncDisposable, IDisposable
     private long _flushed;
     private readonly FileStream _stream;
     private bool _full;
+    private bool _runtimeInfoCut;
     private volatile bool _truncateRequested;
 
     public string SessionId { get; }
@@ -140,6 +141,7 @@ public sealed class FileLogService : ILogService, IAsyncDisposable, IDisposable
                     await writer.FlushAsync().ConfigureAwait(false);
                     stream.SetLength(0);
                     _full = false;
+                    _runtimeInfoCut = false;
                 }
                 while (_queue.Reader.TryRead(out var e))
                 {
@@ -167,13 +169,25 @@ public sealed class FileLogService : ILogService, IAsyncDisposable, IDisposable
 
     private void WriteLine(StreamWriter writer, FileStream stream, LogEntry e)
     {
+        // The runtime's own output (Info lines) fills a session in minutes; past the limit only the launcher's
+        // entries and the runtime's warnings and errors are written, up to twice the limit, so the end of a play
+        // session (exit code, errors) is still on disk for a diagnostics export.
         if (_full) return;
         writer.Flush();
         if (stream.Length >= _maxSessionBytes)
         {
-            _full = true;
-            writer.WriteLine(Serialize(Normalize(new LogEntry { Level = "Warning", Source = "Logging", Message = "Session log reached its size limit; later entries are kept in memory only." })));
-            return;
+            if (!_runtimeInfoCut)
+            {
+                _runtimeInfoCut = true;
+                writer.WriteLine(Serialize(Normalize(new LogEntry { Level = "Warning", Source = "Logging", Message = "Session log reached its size limit; the runtime's Info lines are kept in memory only from here." })));
+            }
+            if (stream.Length >= 2 * _maxSessionBytes)
+            {
+                _full = true;
+                writer.WriteLine(Serialize(Normalize(new LogEntry { Level = "Warning", Source = "Logging", Message = "Session log reached its size limit; later entries are kept in memory only." })));
+                return;
+            }
+            if (string.Equals(e.Source, "Runtime", StringComparison.Ordinal) && string.Equals(e.Level, "Info", StringComparison.OrdinalIgnoreCase)) return;
         }
         writer.WriteLine(Serialize(e));
     }
@@ -218,7 +232,7 @@ public sealed class FileLogService : ILogService, IAsyncDisposable, IDisposable
     };
 
     private static string Cut(string s, int max) =>
-        s.Length <= max ? s : s[..max] + $"â€¦ [{s.Length - max} more characters cut]";
+        s.Length <= max ? s : s[..max] + $"... [{s.Length - max} more characters cut]";
 
     private static string Serialize(LogEntry e) =>
         JsonSerializer.Serialize(new { t = e.TimestampUtc, l = e.Level, s = e.Source, m = e.Message });
