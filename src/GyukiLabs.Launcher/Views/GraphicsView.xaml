@@ -1,0 +1,65 @@
+﻿<UserControl x:Class="GyukiLabs.Launcher.Views.GraphicsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:GyukiLabs.Launcher.Controls"
+             xmlns:l="clr-namespace:GyukiLabs.Launcher">
+    <StackPanel>
+        <c:PageHeader Title="Graphics" Description="Configure rendering and performance preferences." />
+
+        <Border Background="{StaticResource B.Tabs}" BorderBrush="{StaticResource B.Line}" BorderThickness="1" CornerRadius="7" Padding="4" HorizontalAlignment="Left" Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton Style="{StaticResource S.Tab}" GroupName="GraphicsTabs" Content="Basic" IsChecked="{Binding BasicSelected}" AutomationProperties.Name="Basic" />
+                <RadioButton Style="{StaticResource S.Tab}" GroupName="GraphicsTabs" Content="Advanced" IsChecked="{Binding AdvancedSelected}" AutomationProperties.Name="Advanced" />
+            </StackPanel>
+        </Border>
+
+        <c:DesignPanel Title="Display and rendering">
+            <StackPanel>
+                <c:SettingRow Title="Optimization profile" Description="Auto Recommended: the runtime's tested settings. Any other profile sends the choices below.">
+                    <ComboBox ItemsSource="{x:Static l:GraphicsViewModel.ProfileOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding OptimizationProfileId}" AutomationProperties.Name="Optimization profile" />
+                </c:SettingRow>
+                <c:SettingRow Title="Output resolution" Description="The size the game renders its output at.">
+                    <ComboBox ItemsSource="{x:Static l:GraphicsViewModel.ResolutionOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding OutputResolution}" AutomationProperties.Name="Output resolution" />
+                </c:SettingRow>
+                <c:SettingRow Title="Upscaling" Description="DLSS needs an NVIDIA RTX card; Native uses the game's own FidelityFX upscaling.">
+                    <ComboBox ItemsSource="{x:Static l:GraphicsViewModel.UpscalerOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Upscaler}" AutomationProperties.Name="Upscaling" />
+                </c:SettingRow>
+                <c:SettingRow Title="Frame generation" Description="Generated frames between rendered ones. Off unless chosen; RTX 30 cards can only use FSR 3." IsLast="{Binding BasicSelected}">
+                    <ComboBox ItemsSource="{x:Static l:GraphicsViewModel.FrameGenerationOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding FrameGeneration}" AutomationProperties.Name="Frame generation" />
+                </c:SettingRow>
+                <StackPanel Visibility="{Binding AdvancedSelected, Converter={StaticResource BoolToVis}}">
+                    <c:SettingRow Title="Render scale" Description="Internal resolution with Native upscaling (50, 75 % and 33 % are the game's own steps). DLSS sets its own.">
+                        <ComboBox ItemsSource="{x:Static l:GraphicsViewModel.ScaleOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Scale}" AutomationProperties.Name="Render scale" />
+                    </c:SettingRow>
+                    <c:SettingRow Title="Graphics quality" Description="{x:Static l:GraphicsViewModel.UnsupportedNote}">
+                        <ComboBox ItemsSource="{x:Static l:GraphicsViewModel.QualityOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Quality}" IsEnabled="False" AutomationProperties.Name="Graphics quality (not supported)" />
+                    </c:SettingRow>
+                    <c:SettingRow Title="Window mode" Description="{x:Static l:GraphicsViewModel.UnsupportedNote}">
+                        <ComboBox ItemsSource="{x:Static l:GraphicsViewModel.WindowModeOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding WindowMode}" IsEnabled="False" AutomationProperties.Name="Window mode (not supported)" />
+                    </c:SettingRow>
+                    <c:SettingRow Title="VSync" Description="{x:Static l:GraphicsViewModel.UnsupportedNote}" IsLast="True">
+                        <ToggleButton Style="{StaticResource S.Switch}" IsChecked="{Binding Vsync}" IsEnabled="False" AutomationProperties.Name="VSync (not supported)" />
+                    </c:SettingRow>
+                </StackPanel>
+            </StackPanel>
+        </c:DesignPanel>
+
+        <c:DesignPanel Title="Advanced features">
+            <StackPanel>
+                <c:SettingRow Title="Ray tracing" Description="The runtime skips the game's ray-tracing passes (they do not run correctly translated)." IsLast="True">
+                    <TextBlock Style="{StaticResource T.Hint}" Text="Off (runtime)" />
+                </c:SettingRow>
+            </StackPanel>
+        </c:DesignPanel>
+
+        <c:IconButton Content="Save preferences" Icon="{StaticResource Icon.Check}" IsPrimary="True" Command="{Binding ApplyCommand}" HorizontalAlignment="Left" Margin="0,0,0,16" />
+        <Border Style="{StaticResource S.Notice}">
+            <StackPanel>
+                <TextBlock FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource B.Txt}" Text="Saved, requested and applied" Margin="0,0,0,4" />
+                <TextBlock FontSize="13" Foreground="{StaticResource B.Muted}" TextWrapping="Wrap" Text="{Binding StatusMessage}" Margin="0,0,0,6" />
+                <TextBlock FontSize="12" Foreground="{StaticResource B.Dim}" TextWrapping="Wrap" Text="{Binding RequestedSummary}" Margin="0,0,0,6" />
+                <TextBlock FontSize="12" Foreground="{StaticResource B.Dim}" TextWrapping="Wrap" Text="{Binding AppliedSummary}" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

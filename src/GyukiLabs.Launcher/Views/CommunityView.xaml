@@ -1,0 +1,29 @@
+<UserControl x:Class="GyukiLabs.Launcher.Views.CommunityView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:GyukiLabs.Launcher.Controls">
+    <StackPanel>
+        <c:PageHeader Title="Community" Description="Resources, documentation and support." />
+        <Border Style="{StaticResource S.Panel}" Padding="18,5" Margin="0,0,0,16">
+            <ItemsControl ItemsSource="{Binding Links}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="{StaticResource B.Line}" BorderThickness="0,0,0,1" Padding="0,16">
+                            <DockPanel>
+                                <c:IconButton DockPanel.Dock="Right" Content="Open" Icon="{StaticResource Icon.Arrow}" VerticalAlignment="Center"
+                                              Command="{Binding DataContext.OpenLinkCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                              AutomationProperties.Name="{Binding Title, StringFormat=Open {0}}" />
+                                <c:Icon DockPanel.Dock="Left" Data="{StaticResource Icon.External}" Foreground="{StaticResource B.Muted}" Margin="0,0,13,0" VerticalAlignment="Center" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource T.H3}" Text="{Binding Title}" />
+                                    <TextBlock Style="{StaticResource T.Body}" Text="{Binding Description}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+        <TextBlock Style="{StaticResource T.Small}" Text="{Binding StatusMessage}" />
+    </StackPanel>
+</UserControl>

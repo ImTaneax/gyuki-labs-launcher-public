@@ -1,0 +1,89 @@
+﻿<Window x:Class="GyukiLabs.Launcher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:GyukiLabs.Launcher.Controls"
+        Title="Gyuki Labs Launcher"
+        Icon="pack://application:,,,/Assets/GyukiLabs.ico"
+        Width="1440"
+        Height="900"
+        MinWidth="1000"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource B.Bg}"
+        Foreground="{StaticResource B.Txt}"
+        FontFamily="{StaticResource F.Ui}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="SideColumn" Width="230" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{StaticResource B.Side}" BorderBrush="{StaticResource B.Line}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="15,26,15,16">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,0,6,36">
+                    <Viewbox Width="35" Height="35" VerticalAlignment="Center">
+                        <Canvas Width="48" Height="48">
+                            <Path Data="{StaticResource Brand.White}" Fill="{StaticResource B.Txt}" />
+                            <Path Data="{StaticResource Brand.Red}" Fill="{StaticResource B.Red}" />
+                        </Canvas>
+                    </Viewbox>
+                    <StackPanel x:Name="BrandCopy" Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="BrandName" Text="GYUKI LABS" FontSize="15" FontWeight="Bold" Foreground="{StaticResource B.Txt}" />
+                        <TextBlock x:Name="BrandTagline" Text="Research. Develop. Optimize." FontSize="9" Foreground="{StaticResource B.Dim}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource B.Line}" BorderThickness="0,1,0,0" Padding="10,14,10,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatusDot" Width="6" Height="6" Fill="{StaticResource B.Warning}" Margin="0,0,7,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="SideStatus" Text="Runtime not connected" FontSize="11" Foreground="{StaticResource B.Dim}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <TextBlock Text="Gyuki Labs Launcher · v0.1.0" FontSize="11" Foreground="{StaticResource B.Dim}" Margin="0,5,0,0" TextTrimming="CharacterEllipsis" ToolTip="Gyuki Labs Launcher · v0.1.0" />
+                    </StackPanel>
+                </Border>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel x:Name="NavList" AutomationProperties.AutomationId="NavList" AutomationProperties.Name="Navigation">
+                        <TextBlock Text="WORKSPACE" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource B.Dim}" Margin="12,0,12,8" />
+                        <StackPanel x:Name="NavMain" Margin="0,0,0,26" />
+                        <TextBlock Text="GYUKI LABS" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource B.Dim}" Margin="12,0,12,8" />
+                        <StackPanel x:Name="NavLabs" />
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" BorderBrush="{StaticResource B.Line}" BorderThickness="0,0,0,1" Padding="30,0">
+                <DockPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="TopBarStatus" DockPanel.Dock="Right" FontSize="12" Foreground="{StaticResource B.Muted}" Text="Runtime: not connected" VerticalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Launcher" FontSize="12" Foreground="{StaticResource B.Muted}" />
+                        <TextBlock Text="/" FontSize="12" Foreground="{StaticResource B.Separator}" Margin="12,0" />
+                        <TextBlock x:Name="TopBarTitle" Text="Overview" FontSize="12" Foreground="{StaticResource B.Txt}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <ScrollViewer x:Name="ContentScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                <ContentControl x:Name="MainContent" MaxWidth="1250" Margin="32,32,32,28" Focusable="False" />
+            </ScrollViewer>
+
+            <Border Grid.Row="2" BorderBrush="{StaticResource B.Line}" BorderThickness="0,1,0,0" Padding="30,12">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="Engineered by Gyuki Labs" FontSize="11" Foreground="{StaticResource B.Dim}" />
+                    <TextBlock Text="Gyuki Labs Launcher   |   Experimental" FontSize="11" Foreground="{StaticResource B.Dim}" />
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

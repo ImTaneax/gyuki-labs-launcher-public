@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <OutputType>Library</OutputType>
+    <RootNamespace>GyukiLabs.Launcher.Core</RootNamespace>
+    <AssemblyName>GyukiLabs.Launcher.Core</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Version>0.1.0</Version>
+    <Company>Gyuki Labs</Company>
+    <Product>Gyuki Labs Launcher</Product>
+    <Description>Gyuki Labs Launcher Core (Business Logic, Hardware, Runtime Adapter).</Description>
+    <RepositoryUrl>https://github.com/ImTaneax/gyuki-labs-launcher-public</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

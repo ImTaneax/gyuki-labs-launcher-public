@@ -1,0 +1,48 @@
+<UserControl x:Class="GyukiLabs.Launcher.Views.RuntimeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:GyukiLabs.Launcher.Controls">
+    <StackPanel>
+        <c:PageHeader Title="Runtime" Description="Manage local builds and runtime versions." />
+
+        <!-- Not installed: the empty state. Installed: its version and status. -->
+        <c:EmptyState Icon="{StaticResource Icon.Runtime}" Title="No runtime connected"
+                      Description="Select an existing VIctory runtime executable (victory.exe), or place it in the default runtime folder and refresh."
+                      Visibility="{Binding Runtime, Converter={StaticResource ShowIfEmpty}}">
+            <WrapPanel HorizontalAlignment="Center">
+                <c:IconButton Content="Select runtime..." Icon="{StaticResource Icon.Folder}" Click="OnBrowseRuntime" Margin="0,0,9,6" />
+                <c:IconButton Content="Open runtime folder" Icon="{StaticResource Icon.Folder}" Click="OnOpenFolder" Margin="0,0,9,6" />
+                <c:IconButton Content="Refresh" Icon="{StaticResource Icon.Refresh}" Command="{Binding RefreshCommand}" Margin="0,0,9,6" />
+            </WrapPanel>
+        </c:EmptyState>
+
+        <c:DesignPanel Title="Installed runtime" Visibility="{Binding Runtime, Converter={StaticResource ShowIfSet}}">
+            <c:DesignPanel.HeaderContent>
+                <Button Style="{StaticResource S.Link}" Content="Refresh" Command="{Binding RefreshCommand}" />
+            </c:DesignPanel.HeaderContent>
+            <StackPanel>
+                <c:KeyValueRow Label="Version"><TextBlock Text="{Binding Version}" /></c:KeyValueRow>
+                <c:KeyValueRow Label="Status"><TextBlock Text="{Binding StatusText}" /></c:KeyValueRow>
+                <c:KeyValueRow Label="Location" IsLast="True"><TextBlock Text="{Binding Runtime.ExecutablePath}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Runtime.ExecutablePath}" /></c:KeyValueRow>
+                <WrapPanel Margin="0,10,0,0">
+                    <c:IconButton Content="Select runtime..." Icon="{StaticResource Icon.Folder}" Click="OnBrowseRuntime" Margin="0,0,9,6" />
+                </WrapPanel>
+            </StackPanel>
+        </c:DesignPanel>
+
+        <c:DesignPanel Title="Release channel">
+            <StackPanel>
+                <c:SettingRow Title="Channel" Description="Builds are experimental and not release approved.">
+                    <Border Style="{StaticResource S.Chip}">
+                        <TextBlock Text="Experimental" FontSize="11" FontWeight="Medium" Foreground="{StaticResource B.Warning}" />
+                    </Border>
+                </c:SettingRow>
+                <c:SettingRow Title="Rollback" Description="Previous installations remain protected." IsLast="True">
+                    <TextBlock Style="{StaticResource T.Hint}" Text="No earlier builds recorded" />
+                </c:SettingRow>
+            </StackPanel>
+        </c:DesignPanel>
+        <TextBlock x:Name="FolderNote" Style="{StaticResource T.Small}" Margin="0,0,0,6" />
+        <TextBlock Text="{Binding ActionStatus}" Style="{StaticResource T.Small}" TextWrapping="Wrap" />
+    </StackPanel>
+</UserControl>

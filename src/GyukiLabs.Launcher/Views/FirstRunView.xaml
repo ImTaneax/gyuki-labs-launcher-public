@@ -1,0 +1,94 @@
+﻿<UserControl x:Class="GyukiLabs.Launcher.Views.FirstRunView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:GyukiLabs.Launcher.Controls">
+    <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+        <TextBlock Style="{StaticResource T.Eyebrow}">SETUP · STEP <Run Text="{Binding StepNumber, Mode=OneWay}" /> OF <Run Text="{Binding StepCount, Mode=OneWay}" /></TextBlock>
+        <TextBlock Style="{StaticResource T.H1}" Text="{Binding Heading}" />
+        <TextBlock Style="{StaticResource T.Body}" Text="{Binding Body}" Margin="0,0,0,22" />
+
+        <!-- Step progress -->
+        <UniformGrid Columns="5" Margin="0,0,0,24" x:Name="Progress">
+            <Border Height="4" CornerRadius="2" Margin="0,0,6,0" Background="{StaticResource B.Red}" />
+            <Border Height="4" CornerRadius="2" Margin="0,0,6,0" x:Name="P2" Background="{StaticResource B.Line}" />
+            <Border Height="4" CornerRadius="2" Margin="0,0,6,0" x:Name="P3" Background="{StaticResource B.Line}" />
+            <Border Height="4" CornerRadius="2" Margin="0,0,6,0" x:Name="P4" Background="{StaticResource B.Line}" />
+            <Border Height="4" CornerRadius="2" x:Name="P5" Background="{StaticResource B.Line}" />
+        </UniformGrid>
+
+        <!-- Welcome -->
+        <Border Style="{StaticResource S.Panel}" Padding="24" Margin="0,0,0,20" Visibility="{Binding IsWelcome, Converter={StaticResource BoolToVis}}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource T.H3}" Text="What the setup does" Margin="0,0,0,10" />
+                <TextBlock Style="{StaticResource T.Body}" Text="1. Checks this PC's hardware." />
+                <TextBlock Style="{StaticResource T.Body}" Text="2. Asks where the game files are." />
+                <TextBlock Style="{StaticResource T.Body}" Text="3. Looks for the VIctory runtime." />
+                <TextBlock Style="{StaticResource T.Hint}" Margin="0,12,0,0" Text="Nothing is installed, downloaded or changed in the game folder." />
+            </StackPanel>
+        </Border>
+
+        <!-- System -->
+        <c:DesignPanel Title="Detected hardware" Visibility="{Binding IsSystem, Converter={StaticResource BoolToVis}}">
+            <StackPanel>
+                <c:KeyValueRow Label="Processor"><TextBlock Text="{Binding Hardware.Cpu.Model, Converter={StaticResource EmptyTo}, ConverterParameter=Not detected}" /></c:KeyValueRow>
+                <c:KeyValueRow Label="Graphics"><TextBlock Text="{Binding Hardware.Gpu.Name, Converter={StaticResource EmptyTo}, ConverterParameter=Not detected}" /></c:KeyValueRow>
+                <c:KeyValueRow Label="Memory" IsLast="True"><TextBlock Text="{Binding Hardware.Memory.PhysicalMemoryBytes, Converter={StaticResource Bytes}}" /></c:KeyValueRow>
+            </StackPanel>
+        </c:DesignPanel>
+
+        <!-- Game folder -->
+        <c:DesignPanel Title="Game files" Visibility="{Binding IsGameFolder, Converter={StaticResource BoolToVis}}">
+            <StackPanel Margin="0,12,0,10">
+                <TextBlock Style="{StaticResource T.Small}" Text="Game folder" Margin="0,0,0,6" />
+                <DockPanel Margin="0,0,0,14">
+                    <c:IconButton DockPanel.Dock="Right" Content="Browse" Icon="{StaticResource Icon.Folder}" Click="OnBrowseFolder" Margin="8,0,0,0" />
+                    <TextBox Text="{Binding GameFolderPath, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Game folder" />
+                </DockPanel>
+                <TextBlock Style="{StaticResource T.Small}" Text="Game executable (optional now, needed to play)" Margin="0,0,0,6" />
+                <DockPanel>
+                    <c:IconButton DockPanel.Dock="Right" Content="Browse" Icon="{StaticResource Icon.Folder}" Click="OnBrowseExe" Margin="8,0,0,0" />
+                    <TextBox Text="{Binding GameExecutablePath, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Game executable" />
+                </DockPanel>
+                <TextBlock Style="{StaticResource T.Hint}" Margin="0,10,0,0" Text="Next is available once the folder exists." />
+            </StackPanel>
+        </c:DesignPanel>
+
+        <!-- Runtime -->
+        <c:DesignPanel Title="VIctory runtime" Visibility="{Binding IsRuntime, Converter={StaticResource BoolToVis}}">
+            <StackPanel>
+                <c:KeyValueRow Label="Status" IsLast="True">
+                    <TextBlock>
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource T.Value}">
+                                <Setter Property="Text" Value="Not installed: add it later on the Runtime page" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsRuntimeInstalled}" Value="True">
+                                        <Setter Property="Text" Value="Installed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </c:KeyValueRow>
+            </StackPanel>
+        </c:DesignPanel>
+
+        <!-- Ready -->
+        <Border Style="{StaticResource S.Panel}" Padding="24" Margin="0,0,0,20" Visibility="{Binding IsReady, Converter={StaticResource BoolToVis}}">
+            <StackPanel>
+                <c:Icon Data="{StaticResource Icon.Check}" Size="30" Foreground="{StaticResource B.Red}" HorizontalAlignment="Left" Margin="0,0,0,10" />
+                <TextBlock Style="{StaticResource T.Body}" Text="Finish saves these choices; you can change them later in Settings." />
+            </StackPanel>
+        </Border>
+
+        <DockPanel Margin="0,4,0,0">
+            <Button DockPanel.Dock="Left" Content="Back" Command="{Binding BackCommand}" MinWidth="100" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <c:IconButton Content="Next" Icon="{StaticResource Icon.Arrow}" Command="{Binding NextCommand}" MinWidth="110"
+                              Visibility="{Binding IsReady, Converter={StaticResource ShowIfEmpty}}" IsPrimary="True" />
+                <c:IconButton Content="Finish" Icon="{StaticResource Icon.Check}" Command="{Binding FinishCommand}" IsPrimary="True"
+                              Visibility="{Binding IsReady, Converter={StaticResource BoolToVis}}" />
+            </StackPanel>
+        </DockPanel>
+    </StackPanel>
+</UserControl>

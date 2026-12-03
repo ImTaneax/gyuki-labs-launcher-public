@@ -1,0 +1,69 @@
+## Build Results
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+.idea/
+*.nupkg
+*.nupkg.metadata
+*.psmdcp
+TestResults/
+TestResult.xml
+playwright-report/
+coverage/
+
+## Runtime Data
+%LOCALAPPDATA%\GyukiLabs\
+
+## Rider
+.idea/
+
+## User-specific
+*.rsuser
+*.slnx.user
+*.dotnet/
+
+## Tool-specific
+*.njsproj
+*.sln.docstates
+*.vscode/
+
+## Environment
+.env
+.env.*
+!.env.example
+
+## OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+## Game data (never commit)
+**/game/**
+**/Games/**
+*.sav
+*.save
+*.dat
+*.bin
+*.pak
+*.exe.game
+/runtime/
+/runs/
+/shaders/
+/cache/
+/logs/
+/backups/
+/updates/
+/temp/
+
+# Build artifacts
+artifacts/
+dist/
+
+# Continuation controller
+.continuation.stop

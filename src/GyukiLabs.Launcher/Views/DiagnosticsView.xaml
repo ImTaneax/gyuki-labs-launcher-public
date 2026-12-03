@@ -1,0 +1,95 @@
+﻿<UserControl x:Class="GyukiLabs.Launcher.Views.DiagnosticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:GyukiLabs.Launcher.Controls"
+             xmlns:l="clr-namespace:GyukiLabs.Launcher">
+    <StackPanel>
+        <c:PageHeader Title="Diagnostics" Description="System information, session logs and support reports." />
+
+        <c:DesignPanel Title="This system">
+            <StackPanel>
+                <c:KeyValueRow Label="GPU"><TextBlock Text="{Binding Summary.Gpu, Converter={StaticResource EmptyTo}, ConverterParameter=Not detected}" /></c:KeyValueRow>
+                <c:KeyValueRow Label="CPU"><TextBlock Text="{Binding Summary.Cpu, Converter={StaticResource EmptyTo}, ConverterParameter=Not detected}" /></c:KeyValueRow>
+                <c:KeyValueRow Label="Runtime version"><TextBlock Text="{Binding Summary.RuntimeVersion, Converter={StaticResource EmptyTo}, ConverterParameter=Not connected}" /></c:KeyValueRow>
+                <c:KeyValueRow Label="Launcher memory"><TextBlock Text="{Binding LauncherMemoryText}" /></c:KeyValueRow>
+                <c:KeyValueRow Label="Last error" IsLast="True"><TextBlock Text="{Binding Summary.Error, Converter={StaticResource EmptyTo}, ConverterParameter=None}" TextWrapping="Wrap" MaxWidth="560" /></c:KeyValueRow>
+            </StackPanel>
+        </c:DesignPanel>
+
+        <c:DesignPanel Title="Runtime console" DataContext="{x:Static l:App.RuntimeConsoleViewModel}">
+            <StackPanel Margin="0,10,0,6">
+                <WrapPanel Margin="0,0,0,8">
+                    <TextBlock Style="{StaticResource T.Small}" Text="Info" VerticalAlignment="Center" Margin="0,0,6,6" />
+                    <ToggleButton Style="{StaticResource S.Switch}" IsChecked="{Binding ShowInfo}" AutomationProperties.Name="Show info" Margin="0,0,16,6" />
+                    <TextBlock Style="{StaticResource T.Small}" Text="Warnings" VerticalAlignment="Center" Margin="0,0,6,6" />
+                    <ToggleButton Style="{StaticResource S.Switch}" IsChecked="{Binding ShowWarnings}" AutomationProperties.Name="Show warnings" Margin="0,0,16,6" />
+                    <TextBlock Style="{StaticResource T.Small}" Text="Errors" VerticalAlignment="Center" Margin="0,0,6,6" />
+                    <ToggleButton Style="{StaticResource S.Switch}" IsChecked="{Binding ShowErrors}" AutomationProperties.Name="Show errors" Margin="0,0,16,6" />
+                    <TextBlock Style="{StaticResource T.Small}" Text="Pause" VerticalAlignment="Center" Margin="0,0,6,6" />
+                    <ToggleButton Style="{StaticResource S.Switch}" IsChecked="{Binding Paused}" AutomationProperties.Name="Pause console" Margin="0,0,16,6" />
+                    <TextBlock Style="{StaticResource T.Small}" Text="Search" VerticalAlignment="Center" Margin="0,0,6,6" />
+                    <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged, Delay=250}" MinWidth="220" Margin="0,0,0,6" AutomationProperties.Name="Search console" ToolTip="Search the runtime output" />
+                </WrapPanel>
+                <Border Style="{StaticResource S.Notice}" Margin="0,0,0,8" Visibility="{Binding HasHint, Converter={StaticResource BoolToVis}}">
+                    <TextBlock FontSize="12" Foreground="{StaticResource B.Txt}" TextWrapping="Wrap" Text="{Binding LastHint}" />
+                </Border>
+                <ListBox ItemsSource="{Binding Lines}" Height="260" AutomationProperties.Name="Runtime output"
+                         VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock FontSize="12" FontFamily="Consolas" TextWrapping="NoWrap">
+                                <Run Text="{Binding Time, StringFormat={}{0:HH:mm:ss}, Mode=OneWay}" Foreground="{StaticResource B.Dim}" />
+                                <Run Text=" " />
+                                <Run Text="{Binding Level, Mode=OneWay}" Foreground="{StaticResource B.Muted}" />
+                                <Run Text=" " />
+                                <Run Text="{Binding Text, Mode=OneWay}" Foreground="{StaticResource B.Txt}" />
+                            </TextBlock>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Style="{StaticResource T.Small}" Text="{Binding Counts}" Margin="0,8,0,4" TextWrapping="Wrap" />
+                <TextBlock Style="{StaticResource T.Small}" Text="{Binding Status}" Margin="0,0,0,10" TextWrapping="Wrap" />
+                <WrapPanel>
+                    <c:IconButton Content="Copy" Icon="{StaticResource Icon.Check}" Command="{Binding CopyCommand}" Margin="0,0,9,6" />
+                    <c:IconButton Content="Export (.txt)" Icon="{StaticResource Icon.Updates}" Command="{Binding ExportCommand}" Margin="0,0,9,6" />
+                    <c:IconButton Content="Clear" Icon="{StaticResource Icon.Refresh}" Command="{Binding ClearCommand}" Margin="0,0,9,6" />
+                </WrapPanel>
+            </StackPanel>
+        </c:DesignPanel>
+
+        <c:DesignPanel Title="Session logs">
+            <c:DesignPanel.HeaderContent>
+                <Button Style="{StaticResource S.Link}" Content="Refresh" Command="{Binding RefreshCommand}" />
+            </c:DesignPanel.HeaderContent>
+            <StackPanel Margin="0,10,0,6">
+                <WrapPanel Margin="0,0,0,10">
+                    <ComboBox ItemsSource="{Binding Sessions}" SelectedItem="{Binding SelectedSession}" DisplayMemberPath="Id" MinWidth="320" Margin="0,0,9,6" AutomationProperties.Name="Log session" />
+                    <c:IconButton Content="Show session" Icon="{StaticResource Icon.Arrow}" Command="{Binding ShowSessionCommand}" Margin="0,0,9,6" />
+                </WrapPanel>
+                <ListBox ItemsSource="{Binding Logs}" MaxHeight="260" AutomationProperties.Name="Log entries">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock FontSize="12" FontFamily="Consolas" TextWrapping="Wrap">
+                                <Run Text="{Binding TimestampUtc, StringFormat={}{0:HH:mm:ss}}" Foreground="{StaticResource B.Dim}" />
+                                <Run Text=" " />
+                                <Run Text="{Binding Level}" Foreground="{StaticResource B.Muted}" />
+                                <Run Text=" " />
+                                <Run Text="{Binding Message}" Foreground="{StaticResource B.Txt}" />
+                            </TextBlock>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </c:DesignPanel>
+
+        <c:DesignPanel Title="Support report">
+            <StackPanel Margin="0,10,0,8">
+                <TextBlock Style="{StaticResource T.Small}" Text="{Binding ExportStatus}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                <WrapPanel>
+                    <c:IconButton Content="Export diagnostics (.zip)" Icon="{StaticResource Icon.Updates}" Command="{Binding ExportCommand}" Margin="0,0,9,6" />
+                    <c:IconButton Content="Open export folder" Icon="{StaticResource Icon.Folder}" Command="{Binding OpenExportFolderCommand}" Margin="0,0,9,6" />
+                </WrapPanel>
+            </StackPanel>
+        </c:DesignPanel>
+    </StackPanel>
+</UserControl>

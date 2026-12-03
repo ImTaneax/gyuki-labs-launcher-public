@@ -1,0 +1,23 @@
+<UserControl x:Class="GyukiLabs.Launcher.Views.ProjectsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:GyukiLabs.Launcher.Controls">
+    <StackPanel>
+        <c:PageHeader Title="Projects" Description="Your Gyuki Labs projects in one place." />
+        <Border Style="{StaticResource S.Panel}" Padding="20" Margin="0,0,0,16">
+            <DockPanel>
+                <c:IconButton DockPanel.Dock="Right" Content="Open" Icon="{StaticResource Icon.Arrow}" Click="OnOpen" VerticalAlignment="Center" />
+                <Border Width="48" Height="48" CornerRadius="9" Background="{StaticResource B.Raised}" BorderBrush="{StaticResource B.SelectLine}" BorderThickness="1" Margin="0,0,15,0">
+                    <TextBlock Text="VI" FontSize="25" FontWeight="Bold" Foreground="{StaticResource B.Red}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource T.H2}" Text="VIctory" />
+                    <TextBlock Style="{StaticResource T.Body}" Text="Experimental PC Runtime" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Border Style="{StaticResource S.Notice}">
+            <TextBlock FontSize="13" Foreground="{StaticResource B.Muted}" TextWrapping="Wrap" Text="Additional projects can be integrated through separate runtime adapters." />
+        </Border>
+    </StackPanel>
+</UserControl>

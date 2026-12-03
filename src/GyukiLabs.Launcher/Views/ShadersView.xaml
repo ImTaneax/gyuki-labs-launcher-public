@@ -1,0 +1,25 @@
+<UserControl x:Class="GyukiLabs.Launcher.Views.ShadersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:GyukiLabs.Launcher.Controls">
+    <StackPanel>
+        <c:PageHeader Title="Shaders" Description="Prepare and manage runtime shader caches." />
+
+        <c:EmptyState Icon="{StaticResource Icon.Shaders}" Title="Shader status unavailable"
+                      Description="Connect a compatible runtime and configure the game folder before preparing shaders."
+                      Visibility="{Binding IsPrepared, Converter={StaticResource ShowIfEmpty}}">
+            <WrapPanel HorizontalAlignment="Center">
+                <c:IconButton Content="Prepare shaders" Icon="{StaticResource Icon.Shaders}" Command="{Binding PrepareCommand}" Margin="0,0,9,0" />
+                <c:IconButton Content="Select runtime" Icon="{StaticResource Icon.Runtime}" Click="OnRuntime" />
+            </WrapPanel>
+        </c:EmptyState>
+
+        <c:DesignPanel Title="Status">
+            <StackPanel>
+                <c:KeyValueRow Label="State"><TextBlock Text="{Binding State, Converter={StaticResource EmptyTo}, ConverterParameter=Not checked}" /></c:KeyValueRow>
+                <c:KeyValueRow Label="Last message"><TextBlock Text="{Binding Message, Converter={StaticResource EmptyTo}, ConverterParameter=—}" TextWrapping="Wrap" /></c:KeyValueRow>
+                <c:KeyValueRow Label="Compilation progress" IsLast="True"><TextBlock Text="Reported by the runtime when it supports it" Foreground="{StaticResource B.Dim}" /></c:KeyValueRow>
+            </StackPanel>
+        </c:DesignPanel>
+    </StackPanel>
+</UserControl>

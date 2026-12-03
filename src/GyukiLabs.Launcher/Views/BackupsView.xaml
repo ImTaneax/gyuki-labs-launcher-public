@@ -1,0 +1,54 @@
+<UserControl x:Class="GyukiLabs.Launcher.Views.BackupsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:GyukiLabs.Launcher.Controls">
+    <StackPanel>
+        <c:PageHeader Title="Backups" Description="Keep game saves and settings protected. The game installation itself is never backed up or replaced." />
+
+        <c:EmptyState Icon="{StaticResource Icon.Backups}" Title="No save locations found"
+                      Description="Start the game once with the runtime; its save and settings folders appear here then."
+                      Visibility="{Binding Locations.Count, Converter={StaticResource ShowIfEmpty}, ConverterParameter=0}" x:Name="NoLocations" />
+
+        <c:DesignPanel Title="Create a backup">
+            <StackPanel Margin="0,10,0,8">
+                <c:SettingRow Title="What to back up" Description="{Binding SelectedLocation.Path}" IsLast="True">
+                    <ComboBox ItemsSource="{Binding Locations}" SelectedItem="{Binding SelectedLocation}" DisplayMemberPath="Name" MinWidth="260" AutomationProperties.Name="Backup source" />
+                </c:SettingRow>
+                <WrapPanel Margin="0,6,0,0">
+                    <c:IconButton Content="Create backup" Icon="{StaticResource Icon.Backups}" IsPrimary="True" Command="{Binding CreateBackupCommand}" Margin="0,0,9,6" />
+                    <c:IconButton Content="Refresh" Icon="{StaticResource Icon.Refresh}" Command="{Binding RefreshCommand}" Margin="0,0,9,6" />
+                    <Button Content="Cancel" Command="{Binding CancelCommand}" Margin="0,0,9,6" />
+                </WrapPanel>
+                <TextBlock Style="{StaticResource T.Small}" Text="{Binding StatusMessage}" Margin="0,6,0,0" />
+            </StackPanel>
+        </c:DesignPanel>
+
+        <c:DesignPanel Title="Backups">
+            <StackPanel Margin="0,10,0,8">
+                <ListBox ItemsSource="{Binding Backups}" SelectedItem="{Binding SelectedBackup}" MaxHeight="280" AutomationProperties.Name="Backups">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,3">
+                                <TextBlock FontSize="13" Foreground="{StaticResource B.Txt}">
+                                    <Run Text="{Binding CreatedAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm} UTC}" />
+                                    <Run Text=" · " Foreground="{StaticResource B.Dim}" />
+                                    <Run Text="{Binding Id}" Foreground="{StaticResource B.Muted}" />
+                                </TextBlock>
+                                <TextBlock FontSize="12" Foreground="{StaticResource B.Dim}" Text="{Binding SourcePath}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <WrapPanel Margin="0,12,0,0">
+                    <c:IconButton Content="Verify selected" Icon="{StaticResource Icon.Check}" Command="{Binding VerifyBackupCommand}" Margin="0,0,9,6" />
+                    <c:IconButton Content="Restore selected…" Icon="{StaticResource Icon.Refresh}" Command="{Binding RestoreBackupCommand}" Margin="0,0,9,6" />
+                </WrapPanel>
+            </StackPanel>
+        </c:DesignPanel>
+
+        <Border Style="{StaticResource S.Notice}">
+            <TextBlock FontSize="13" Foreground="{StaticResource B.Muted}" TextWrapping="Wrap"
+                       Text="A restore asks first, needs the game closed, verifies the backup before changing anything and keeps the current data beside the target." />
+        </Border>
+    </StackPanel>
+</UserControl>

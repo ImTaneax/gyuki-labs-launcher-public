@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>GyukiLabs.Launcher</RootNamespace>
+    <AssemblyName>GyukiLabs.Launcher</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Official Gyuki Labs mark, built by scripts\make-icon.ps1 from Themes\Theme.xaml (16-256 px). Embedded in the
+         exe, so Explorer, Start menu and desktop shortcuts show it too. -->
+    <ApplicationIcon>Assets\GyukiLabs.ico</ApplicationIcon>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Version>0.1.0</Version>
+    <Company>Gyuki Labs</Company>
+    <Product>Gyuki Labs Launcher</Product>
+    <Description>Research. Develop. Optimize.</Description>
+    <RepositoryUrl>https://github.com/ImTaneax/gyuki-labs-launcher-public</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GyukiLabs.Launcher.Core\GyukiLabs.Launcher.Core.csproj" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\GyukiLabs.ico" />
+  </ItemGroup>
+
+</Project>

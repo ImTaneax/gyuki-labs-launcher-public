@@ -1,0 +1,36 @@
+<UserControl x:Class="GyukiLabs.Launcher.Views.ControlsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:GyukiLabs.Launcher.Controls">
+    <StackPanel>
+        <c:PageHeader Title="Controls" Description="Keyboard shortcuts and input preferences." />
+
+        <c:DesignPanel Title="In-game shortcuts">
+            <StackPanel>
+                <c:SettingRow Title="FPS counter" Description="Show or hide the performance overlay.">
+                    <Border Style="{StaticResource S.Kbd}"><TextBlock Text="F3" FontSize="12" Foreground="{StaticResource B.Txt}" /></Border>
+                </c:SettingRow>
+                <c:SettingRow Title="Settings menu" Description="Open supported in-game settings.">
+                    <Border Style="{StaticResource S.Kbd}"><TextBlock Text="F8" FontSize="12" Foreground="{StaticResource B.Txt}" /></Border>
+                </c:SettingRow>
+                <c:SettingRow Title="Mouse lock" Description="Lock or unlock mouse input.">
+                    <Border Style="{StaticResource S.Kbd}"><TextBlock Text="F9" FontSize="12" Foreground="{StaticResource B.Txt}" /></Border>
+                </c:SettingRow>
+                <c:SettingRow Title="Fullscreen" Description="Toggle fullscreen mode." IsLast="True">
+                    <Border Style="{StaticResource S.Kbd}"><TextBlock Text="F11" FontSize="12" Foreground="{StaticResource B.Txt}" /></Border>
+                </c:SettingRow>
+            </StackPanel>
+        </c:DesignPanel>
+
+        <c:DesignPanel Title="Performance overlay">
+            <c:SettingRow Title="Enable overlay" Description="Requires runtime support; not available yet." IsLast="True">
+                <ToggleButton Style="{StaticResource S.Switch}" IsEnabled="False" AutomationProperties.Name="Enable overlay (unavailable)" />
+            </c:SettingRow>
+        </c:DesignPanel>
+
+        <Border Style="{StaticResource S.Notice}">
+            <TextBlock FontSize="13" Foreground="{StaticResource B.Muted}" TextWrapping="Wrap"
+                       Text="The shortcuts are planned runtime keys; whether each works depends on the runtime build. The launcher does not remap keys yet." />
+        </Border>
+    </StackPanel>
+</UserControl>

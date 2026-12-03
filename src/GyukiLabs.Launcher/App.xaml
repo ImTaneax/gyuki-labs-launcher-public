@@ -1,0 +1,18 @@
+<Application x:Class="GyukiLabs.Launcher.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:GyukiLabs.Launcher.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- The design system: tokens, icons, styles and templates of the approved reference. -->
+                <ResourceDictionary Source="Themes/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <conv:BytesConverter x:Key="Bytes" />
+            <BooleanToVisibilityConverter x:Key="BoolToVis" />
+            <conv:EmptyToConverter x:Key="EmptyTo" />
+            <conv:IsEmptyConverter x:Key="ShowIfEmpty" />
+            <conv:IsEmptyConverter x:Key="ShowIfSet" Invert="True" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

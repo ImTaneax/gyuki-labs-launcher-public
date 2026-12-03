@@ -1,0 +1,18 @@
+<UserControl x:Class="GyukiLabs.Launcher.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:GyukiLabs.Launcher.Controls">
+    <StackPanel>
+        <c:PageHeader Title="About" Description="Independent engineering. Thoughtful software." />
+        <Border Style="{StaticResource S.Panel}" Padding="28">
+            <StackPanel>
+                <TextBlock Style="{StaticResource T.Eyebrow}" Text="GYUKI LABS" />
+                <TextBlock FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource B.Txt}" Margin="0,6,0,0" LineHeight="39">Research.<LineBreak />Develop.<LineBreak />Optimize.</TextBlock>
+                <TextBlock Style="{StaticResource T.Body}" Margin="0,15,0,0" Text="{Binding Version, StringFormat=Gyuki Labs Launcher {0}}" />
+                <TextBlock Style="{StaticResource T.Hint}" Text="{Binding Channel, StringFormat={}{0} build · the launcher repository is private during development}" />
+                <c:IconButton Content="Project repository" Icon="{StaticResource Icon.External}" Command="{Binding OpenRepositoryCommand}" HorizontalAlignment="Left" Margin="0,20,0,0" />
+                <TextBlock Style="{StaticResource T.Small}" Margin="0,10,0,0" Text="{Binding StatusMessage}" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
