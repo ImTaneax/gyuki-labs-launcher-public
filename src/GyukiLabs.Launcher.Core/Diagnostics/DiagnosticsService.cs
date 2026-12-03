@@ -46,7 +46,7 @@ public sealed class DiagnosticsService : IDiagnosticsService
 
         return new DiagnosticSummary
         {
-            RuntimeVersion = _runtimeAdapter.Installed?.Version,
+            RuntimeVersion = _runtimeAdapter.Installed?.DisplayVersion,
             OperatingSystem = hardware.OperatingSystem?.Name,
             Cpu = hardware.Cpu?.Model,
             Gpu = hardware.Gpu?.Name,

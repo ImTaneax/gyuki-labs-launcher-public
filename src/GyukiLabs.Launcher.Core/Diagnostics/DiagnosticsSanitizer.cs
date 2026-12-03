@@ -8,22 +8,23 @@ namespace GyukiLabs.Launcher.Core.Diagnostics;
 /// </summary>
 public sealed partial class DiagnosticsSanitizer
 {
-    private readonly (string Value, string Replacement)[] _literals;
+    private readonly (string Value, string Replacement, bool Word)[] _literals;
 
     public DiagnosticsSanitizer(string? userProfile = null, string? userName = null, string? machineName = null)
     {
         var profile = userProfile ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var user = userName ?? Environment.UserName;
         var machine = machineName ?? Environment.MachineName;
-        var list = new List<(string, string)>();
+        var list = new List<(string, string, bool)>();
         if (!string.IsNullOrWhiteSpace(profile))
         {
-            list.Add((profile, "%USERPROFILE%"));
-            list.Add((profile.Replace('\\', '/'), "%USERPROFILE%"));
+            list.Add((profile, "%USERPROFILE%", false));
+            list.Add((profile.Replace('\\', '/'), "%USERPROFILE%", false));
         }
-        // Names of 3+ characters only: shorter ones would replace parts of ordinary words.
-        if (!string.IsNullOrWhiteSpace(user) && user.Length >= 3) list.Add((user, "<user>"));
-        if (!string.IsNullOrWhiteSpace(machine) && machine.Length >= 3) list.Add((machine, "<computer>"));
+        // Names of 3+ characters, and only as a whole word: a user named "User" must not turn the runtime's
+        // "user_data" or "%USERPROFILE%" into "<user>_data".
+        if (!string.IsNullOrWhiteSpace(user) && user.Length >= 3) list.Add((user, "<user>", true));
+        if (!string.IsNullOrWhiteSpace(machine) && machine.Length >= 3) list.Add((machine, "<computer>", true));
         _literals = list.OrderByDescending(l => l.Item1.Length).ToArray();
     }
 
@@ -43,8 +44,11 @@ public sealed partial class DiagnosticsSanitizer
     {
         if (string.IsNullOrEmpty(text)) return text ?? string.Empty;
         var s = text;
-        foreach (var (value, replacement) in _literals)
-            s = Regex.Replace(s, Regex.Escape(value), replacement.Replace("$", "$$"), RegexOptions.IgnoreCase);
+        foreach (var (value, replacement, word) in _literals)
+        {
+            var pattern = word ? @"(?<![A-Za-z0-9_])" + Regex.Escape(value) + @"(?![A-Za-z0-9_])" : Regex.Escape(value);
+            s = Regex.Replace(s, pattern, replacement.Replace("$", "$$"), RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        }
         s = KnownToken().Replace(s, "<secret>");
         s = Bearer().Replace(s, "$1 <secret>");
         s = KeyValue().Replace(s, "$1$2<secret>");

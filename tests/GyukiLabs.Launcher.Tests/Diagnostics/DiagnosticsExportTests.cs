@@ -46,6 +46,13 @@ public sealed class DiagnosticsExportTests : IDisposable
         Assert.Equal(expected, Sanitizer.Sanitize(input));
     }
 
+    [Theory]
+    [InlineData("shader user_data=2 samplers", "shader user_data=2 samplers")]
+    [InlineData(@"path=%USERPROFILE%\App", @"path=%USERPROFILE%\App")]
+    [InlineData(@"C:\Users\User\x and User and Users", @"%USERPROFILE%\x and <user> and Users")]
+    public void Sanitize_ReplacesAUserNamedUser_OnlyAsAWholeWord(string input, string expected) =>
+        Assert.Equal(expected, new DiagnosticsSanitizer(@"C:\Users\User", "User", "PC-1234").Sanitize(input));
+
     [Fact]
     public void Sanitize_LeavesOrdinaryTextAlone()
     {

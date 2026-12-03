@@ -93,8 +93,44 @@ public partial class App : Application
     /// <summary>Same ID as the installer's shortcuts: the window groups with its pinned/Start shortcut.</summary>
     public const string AppUserModelId = "GyukiLabs.Launcher";
 
+    private static System.Threading.Mutex? _singleInstance;
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool ShowWindow(IntPtr hwnd, int command);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool SetForegroundWindow(IntPtr hwnd);
+
+    /// <summary>
+    /// One launcher per data folder: a second start (double click, Start menu while it is minimized) brings the
+    /// running window back instead of opening a second one that would write the same settings and logs.
+    /// </summary>
+    private static bool IsAnotherInstanceRunning()
+    {
+        var key = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes(LauncherDataRoot().ToUpperInvariant())))[..16];
+        _singleInstance = new System.Threading.Mutex(true, @"Local\GyukiLabs.Launcher." + key, out var created);
+        if (created) return false;
+        using var self = System.Diagnostics.Process.GetCurrentProcess();
+        foreach (var other in System.Diagnostics.Process.GetProcessesByName(self.ProcessName))
+        {
+            using (other)
+            {
+                if (other.Id == self.Id || other.MainWindowHandle == IntPtr.Zero) continue;
+                ShowWindow(other.MainWindowHandle, 9); // SW_RESTORE
+                SetForegroundWindow(other.MainWindowHandle);
+            }
+        }
+        return true;
+    }
+
     protected override void OnStartup(StartupEventArgs e)
     {
+        if (IsAnotherInstanceRunning())
+        {
+            Shutdown();
+            return;
+        }
         try { SetCurrentProcessExplicitAppUserModelID(AppUserModelId); } catch { }
         base.OnStartup(e);
         // WMI hardware queries run once, on a pool thread, while the window is being built.
