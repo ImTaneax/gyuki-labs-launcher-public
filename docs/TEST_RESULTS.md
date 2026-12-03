@@ -48,10 +48,11 @@ folder beside it, on the reference PC.
 | Second launcher start while one runs | no second window; the running one is brought back |
 | Backups: create, verify, restore (game settings) | all three OK; restored data byte-identical, previous data kept beside it |
 | Diagnostics: export (.zip) | written; profile path, user and computer names replaced (whole words only) |
+| Display scaling 125 % (second monitor at 125 %, window DPI 120) and 150 % (primary set to 150 % for the test, window DPI 144, then reset) | text and icons sharp, nothing cut off |
 | Links (Discord, runtime repository) | HTTP 200; launcher repository links answer once the repository is public |
 
 Fixed during this run: Streamline folder passed to the runtime (DLSS); runtime without a version resource shown
 honestly; session log keeps launcher entries and runtime errors past its size limit; single instance; diagnostics
 name replacement whole-word only; Streamline folder name in Getting Started.
 
-Not tested: real 125 % / 150 % display scaling, Windows 10, other GPUs.
+Not tested: Windows 10, other GPUs.
