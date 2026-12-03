@@ -31,3 +31,27 @@ Date: 2026-12-03 · Source commit: `3808829` (repository ImTaneax/gyuki-labs-lau
 - Windows 10, other GPUs.
 - Upgrade over an older launcher version other than the previous private build.
 - Code signing: the files are **not signed**.
+
+## End-to-end run as a new user (2026-12-03, build `479fdc8`)
+
+Fresh data folder, public runtime v2026.12.01.4 (`victory.exe` only) plus NVIDIA Streamline files in a `streamline`
+folder beside it, on the reference PC.
+
+| Step | Result |
+|---|---|
+| Silent install, upgrade install over the previous build | exit code 0; settings kept across the upgrade |
+| First-run wizard (system check, game folder, runtime step, finish) | completed |
+| Runtime page: select `victory.exe` | accepted; missing version resource shown as "not stated in victory.exe" |
+| Graphics page: save (Auto Recommended) | saved |
+| Play | game started, reached the world; DLSS active ("1.00 upscalings by DLSS, 0.00 failed" in the log) |
+| Close game with the window's close button (SC_CLOSE) | process ended after ~6 s; launcher logged "exited with code 0" |
+| Second launcher start while one runs | no second window; the running one is brought back |
+| Backups: create, verify, restore (game settings) | all three OK; restored data byte-identical, previous data kept beside it |
+| Diagnostics: export (.zip) | written; profile path, user and computer names replaced (whole words only) |
+| Links (Discord, runtime repository) | HTTP 200; launcher repository links answer once the repository is public |
+
+Fixed during this run: Streamline folder passed to the runtime (DLSS); runtime without a version resource shown
+honestly; session log keeps launcher entries and runtime errors past its size limit; single instance; diagnostics
+name replacement whole-word only; Streamline folder name in Getting Started.
+
+Not tested: real 125 % / 150 % display scaling, Windows 10, other GPUs.
