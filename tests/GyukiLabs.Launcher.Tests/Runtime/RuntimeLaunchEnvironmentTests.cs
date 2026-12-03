@@ -28,6 +28,25 @@ public sealed class RuntimeLaunchEnvironmentTests : IDisposable
     }
 
     [Fact]
+    public void Streamline_BesideRuntime_IsPassed()
+    {
+        File.WriteAllText(Path.Combine(_dir, RuntimeLaunchEnvironment.StreamlineInterposer), "");
+        var env = RuntimeLaunchEnvironment.Build(new LauncherConfiguration(), Runtime(), out _);
+        Assert.Equal(_dir, env["VICTORY_STREAMLINE_DIR"]);
+    }
+
+    [Fact]
+    public void Streamline_InSubfolder_IsPassed_ProfileValueWins()
+    {
+        var sub = Path.Combine(_dir, "streamline");
+        Directory.CreateDirectory(sub);
+        File.WriteAllText(Path.Combine(sub, RuntimeLaunchEnvironment.StreamlineInterposer), "");
+        Assert.Equal(sub, RuntimeLaunchEnvironment.Build(new LauncherConfiguration(), Runtime(), out _)["VICTORY_STREAMLINE_DIR"]);
+        Profile("VICTORY_STREAMLINE_DIR=D:\\sl");
+        Assert.Equal("D:\\sl", RuntimeLaunchEnvironment.Build(new LauncherConfiguration(), Runtime(), out _)["VICTORY_STREAMLINE_DIR"]);
+    }
+
+    [Fact]
     public void Profile_IsPassedAsWritten_CommentsAndBlanksSkipped()
     {
         Profile("# tested setup", "", "VICTORY_SKIP_PIPELINES=aa,bb", "VICTORY_CACHE_DIR=C:\\cache dir", "VICTORY_DLSS_MODE=balanced");

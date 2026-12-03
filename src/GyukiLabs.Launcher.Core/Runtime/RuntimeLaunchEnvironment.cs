@@ -128,7 +128,27 @@ public static class RuntimeLaunchEnvironment
         profileUsed = File.Exists(profilePath) ? profilePath : null;
         foreach (var kv in LoadProfile(profilePath)) result[kv.Key] = kv.Value;
         foreach (var kv in GraphicsOverrides(configuration)) result[kv.Key] = kv.Value;
+        // Without VICTORY_STREAMLINE_DIR the runtime looks for NVIDIA's DLSS files in a developer SDK path
+        // (streamline.rs DEFAULT_DIR) that a user's PC does not have, and plays without DLSS.
+        if (!result.ContainsKey("VICTORY_STREAMLINE_DIR") && StreamlineDirFor(runtimeExecutablePath) is { } sl)
+            result["VICTORY_STREAMLINE_DIR"] = sl;
         result["VICTORY_WINDOW_TITLE"] = "GyukiLabs";
         return result;
+    }
+
+    /// <summary>NVIDIA Streamline file the runtime needs for DLSS.</summary>
+    public const string StreamlineInterposer = "sl.interposer.dll";
+
+    /// <summary>
+    /// The folder with NVIDIA's DLSS files (sl.interposer.dll and its plugins) for this runtime: beside
+    /// victory.exe, or in a "streamline" folder there. Null when none is found (the runtime then plays without DLSS).
+    /// </summary>
+    public static string? StreamlineDirFor(string runtimeExecutablePath)
+    {
+        var dir = Path.GetDirectoryName(runtimeExecutablePath);
+        if (string.IsNullOrEmpty(dir)) return null;
+        foreach (var candidate in new[] { dir, Path.Combine(dir, "streamline") })
+            if (File.Exists(Path.Combine(candidate, StreamlineInterposer))) return candidate;
+        return null;
     }
 }

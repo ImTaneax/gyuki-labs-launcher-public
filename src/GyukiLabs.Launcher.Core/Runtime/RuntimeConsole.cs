@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.RegularExpressions;
 using GyukiLabs.Launcher.Core.Diagnostics;
 
@@ -32,7 +32,7 @@ public sealed class RuntimeConsole
         (new(@"shader does not translate", RegexOptions.IgnoreCase),
             "A game shader could not be translated; the affected objects are not drawn. Report it with an exported diagnostics file."),
         (new(@"sl\.interposer|streamline.*(not found|missing|failed)", RegexOptions.IgnoreCase),
-            "DLSS files were not found next to victory.exe. Reinstall the runtime release or choose Native upscaling."),
+            "NVIDIA DLSS files were not found. Put the files of NVIDIA Streamline (sl.interposer.dll and its plugins, from the bin\x64 folder of the official Streamline SDK) into a 'streamline' folder beside victory.exe, or choose Native upscaling."),
         (new(@"fidelityfx.*(not found|missing|failed|no )|FIDELITYFX_DIR", RegexOptions.IgnoreCase),
             "FSR 3 frame generation needs AMD's amd_fidelityfx_*.dll in a 'fidelityfx' folder beside victory.exe. Without them it stays off."),
         (new(@"access is denied|permission denied", RegexOptions.IgnoreCase),
